@@ -1,0 +1,18 @@
+<h2>User Management</h2>
+
+<div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
+  <form (ngSubmit)="addUser()" #userForm="ngForm" style="display: flex; gap: 10px;">
+    <input type="text" [(ngModel)]="newUser.name" name="name" placeholder="Name" required>
+    <input type="email" [(ngModel)]="newUser.email" name="email" placeholder="Email" required email>
+    <button type="submit" [disabled]="!userForm.form.valid">Add User</button>
+  </form>
+
+  <input type="text" [(ngModel)]="searchTerm" placeholder="Search" style="flex: 1;">
+</div>
+
+<ul>
+  <li *ngFor="let user of filteredUsers">
+    {{ user.name }} - {{ user.email }}
+    <button (click)="deleteUser(user)">Delete</button>
+  </li>
+</ul>
